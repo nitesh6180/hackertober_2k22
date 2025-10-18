@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bomb Defuser Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(to right, #fdf0e3, #fde0cb);
+    }
+
+    h1 {
+      color: #c0392b;
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    #gameArea {
+      margin-top: 30px;
+    }
+
+    img {
+      width: 150px;
+      transition: transform 0.3s;
+    }
+
+    #wordBox {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 250px;
+      margin-top: 15px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 15px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #d35400;
+    }
+
+    #timer {
+      font-size: 24px;
+      margin-top: 10px;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bomb Defuser</h1>
+  <button onclick="startGame()">Start Game</button>
+
+  <div id="gameArea">
+    <img id="bombImage" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bomb_icon.svg/1024px-Bomb_icon.svg.png" alt="Bomb">
+    <div id="timer">Time: 7</div>
+    <div id="wordBox"></div>
+    <input type="text" id="userInput" placeholder="Type the word" style="display:none;">
+    <br>
+    <button onclick="submitWord()" id="submitBtn" style="display:none;">Submit</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const words = ["rescue", "orange", "escape", "detect", "hidden", "trigger"];
+    let currentWord = "";
+    let timeLeft = 5;
+    let countdown;
+
+    function startGame() {
+    
+      document.getElementById("status").textContent = "";
+      document.getElementById("bombImage").src = "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bomb_icon.svg/1024px-Bomb_icon.svg.png";
+      document.getElementById("userInput").value = "";
+      document.getElementById("userInput").style.display = "inline-block";
+      document.getElementById("submitBtn").style.display = "inline-block";
+
+      
+      currentWord = words[Math.floor(Math.random() * words.length)];
+      document.getElementById("wordBox").textContent =
+        "To defuse the bomb, type this word: " + currentWord;
+
+      
+      timeLeft = 7;
+      document.getElementById("timer").textContent = "Time: " + timeLeft;
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = "Time: " + timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          checkFailure();
+        }
+      }, 1000);
+    }
+
+    function submitWord() {
+      const typed = document.getElementById("userInput").value.trim();
+      if (typed.toLowerCase() === currentWord.toLowerCase()) {
+        clearInterval(countdown);
+        document.getElementById("status").textContent = "✅ Bomb defused!";
+        document.getElementById("userInput").style.display = "none";
+        document.getElementById("submitBtn").style.display = "none";
+      } else {
+        checkFailure();
+      }
+    }
+
+    function checkFailure() {
+      document.getElementById("bombImage").src = "https://upload.wikimedia.org/wikipedia/commons/5/56/Explosion_icon.pgn";
+      document.getElementById("status").textContent = "💥 Boom! You lose.";
+      document.getElementById("userInput").style.display = "none";
+      document.getElementById("submitBtn").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
